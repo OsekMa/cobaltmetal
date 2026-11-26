@@ -1,0 +1,65 @@
+.cobalt-language-header > div {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.cobalt-language-header nav {
+  justify-self: end;
+}
+
+.cobalt-language-switch {
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cobalt-language-switch:hover {
+  background: #f1f5f9;
+}
+
+.cobalt-language-switch:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.cobalt-language-switch img {
+  display: block;
+  width: 26px;
+  height: auto;
+  border-radius: 2px;
+}
+
+.cobalt-error-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+  .cobalt-language-header > div {
+    column-gap: 8px !important;
+  }
+
+  .cobalt-language-header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .cobalt-language-header .cobalt-menu-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cobalt-language-header .cobalt-language-switch {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
