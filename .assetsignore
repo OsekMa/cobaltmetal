@@ -1,5 +1,5 @@
-# Preserve these WordPress query redirects in git; Workers treats them as duplicate paths.
-_redirects
+# Preserve this mapping file in git without publishing it as a static asset.
+wordpress-query-redirects.txt
 
 # Keep repository and Wrangler metadata out of the public asset bundle.
 .assetsignore

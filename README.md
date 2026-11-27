@@ -8,6 +8,6 @@ Preview it from the repository root with:
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/`. Cloudflare Pages can apply the redirects in `_redirects`; hosts that do not process that file may return 404 for old WordPress query URLs. Known `?p=` IDs are mapped, while unknown IDs can 404.
+Then open `http://localhost:8000/`. The old WordPress `/?p=` query mappings are stored in `wordpress-query-redirects.txt`. Workers and Pages `_redirects` rules cannot express these query matches: they collapse to duplicate rules for the path `/`, which Workers rejects. Known `?p=` IDs are mapped in the file, while unknown IDs can 404.
 
 MariaDB and WordPress backups are stored off-repository on the ops box.
