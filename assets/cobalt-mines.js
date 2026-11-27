@@ -202,7 +202,6 @@
   selector.addEventListener('change', () => selectCountry(selector.value, true));
   selectCountry('COD');
   explorer.hidden = false;
-  section.querySelector('.cobalt-mines-data').open = false;
 
   if (!context) {
     showMapError();

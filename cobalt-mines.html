@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global cobalt mine distribution | Cobalt Metal</title>
+  <meta name="description" content="Explore cobalt mine output and reserves by country on an interactive satellite globe.">
+  <link rel="canonical" href="https://cobaltmetal.cn/cobalt-mines">
+  <link rel="alternate" hreflang="en" href="https://cobaltmetal.cn/cobalt-mines">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cobaltmetal.cn/zh/cobalt-mines">
+  <link rel="icon" href="/wp-content/uploads/2026/06/logo-150x150.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/assets/language-switch.css">
+  <link rel="stylesheet" href="/assets/cobalt-mines.css">
+  <link rel="stylesheet" href="/assets/cobalt-pages.css">
+  <link rel="preload" as="image" href="/assets/cobalt-blue-marble.webp" type="image/webp">
+  <script defer src="/assets/cobalt-mines.js"></script>
+</head>
+<body class="cobalt-reference-page">
+  <a class="cobalt-skip-link" href="#main-content">Skip to content</a>
+  <header class="cobalt-reference-header">
+    <div class="cobalt-reference-nav">
+      <a class="cobalt-reference-brand" href="/">
+        <img src="/wp-content/uploads/2026/06/logo.jpg" width="46" height="46" alt="">
+        <span>Cobalt Metal</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#products">Product</a>
+        <a href="/about-cobalt">About Cobalt</a>
+        <a href="/cobalt-mines" aria-current="page">Cobalt Mines</a>
+        <a href="/cobalt-suppliers">Suppliers</a>
+        <a href="/#applications">Applications</a>
+        <a href="/blog">Blog</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="cobalt-language-switch" href="/zh/cobalt-mines" lang="zh-Hans" hreflang="zh-Hans" aria-label="简体中文" title="简体中文">
+        <img src="/assets/flag-china.png" width="90" height="60" alt="">
+      </a>
+    </div>
+  </header>
+  <main id="main-content">
+<section id="cobalt-mines" class="cobalt-home-section cobalt-mines" aria-labelledby="cobalt-mines-title">
+  <div class="cobalt-home-inner">
+    <div class="cobalt-home-head">
+      <h1 id="cobalt-mines-title">Global cobalt mine distribution</h1>
+      <p>Explore cobalt mine output and reserves by country on an interactive satellite globe.</p>
+    </div>
+    <dl class="cobalt-mines-totals">
+      <div><dt>Global mine production · 2025 estimate</dt><dd>310,000 <small>t</small></dd></div>
+      <div><dt>Global cobalt reserves</dt><dd>12,000,000 <small>t</small></dd></div>
+    </dl>
+    <div class="cobalt-mines-explorer" hidden>
+      <div class="cobalt-mines-map">
+        <div class="cobalt-mines-map-toolbar">
+          <div class="cobalt-mines-modes" role="group" aria-label="Globe metric">
+            <button type="button" data-column="2" aria-pressed="true">Mine production</button>
+            <button type="button" data-column="3" aria-pressed="false">Reserves</button>
+          </div>
+          <button type="button" class="cobalt-mines-reset" aria-label="Reset globe view">Reset view</button>
+        </div>
+        <div class="cobalt-mines-stage">
+          <canvas tabindex="0" role="img" aria-label="Interactive globe showing cobalt-producing countries" aria-describedby="cobalt-mines-instructions"></canvas>
+          <div class="cobalt-mines-markers"></div>
+        </div>
+        <p id="cobalt-mines-instructions">Drag or use the arrow keys to rotate. Select a marker for details. Larger markers indicate larger values.</p>
+        <p class="cobalt-mines-map-error" hidden>The globe could not load. You can still select a country or open the data table.</p>
+      </div>
+      <div class="cobalt-mines-country">
+        <label for="cobalt-country">Explore a country</label>
+        <select id="cobalt-country"></select>
+        <div class="cobalt-mines-detail" aria-live="polite">
+          <h3></h3>
+          <dl>
+            <div><dt>2025 mine production (est.)</dt><dd data-detail="2"></dd></div>
+            <div><dt>Cobalt reserves</dt><dd data-detail="3"></dd></div>
+            <div><dt>Production change vs. 2024</dt><dd data-detail="trend"></dd></div>
+          </dl>
+          <p class="cobalt-mines-note" hidden></p>
+          <a class="cobalt-mines-supplier-link" href="/cobalt-suppliers#cobalt-suppliers-cod">See suppliers in this country</a>
+        </div>
+      </div>
+    </div>
+    <details class="cobalt-mines-data" open>
+      <summary>Compare all countries</summary>
+      <div class="cobalt-mines-table" tabindex="0" role="region" aria-label="Cobalt mine production and reserves by country">
+        <table>
+          <caption>Metric tons of contained cobalt</caption>
+          <thead><tr><th scope="col">Country</th><th scope="col">2024 output</th><th scope="col">2025 output (est.)</th><th scope="col">Reserves</th></tr></thead>
+          <tbody>
+          <tr data-country="COD" data-note="The Central African Copperbelt hosts major copper–cobalt deposits. DR Congo led global cobalt mining in 2025."><th scope="row">DR Congo</th><td>226,000</td><td>230,000</td><td>6,000,000</td></tr>
+          <tr data-country="IDN" data-note="Cobalt is recovered alongside nickel from laterite ores. Indonesia was the second-largest mine producer in 2025."><th scope="row">Indonesia</th><td>35,000</td><td>44,000</td><td>760,000</td></tr>
+          <tr data-country="RUS" data-note="Magmatic nickel–copper sulfide deposits are an important source of cobalt."><th scope="row">Russia</th><td>8,000</td><td>7,700</td><td>800,000</td></tr>
+          <tr data-country="MDG" data-note="Ambatovy is an integrated nickel and cobalt mining and processing operation."><th scope="row">Madagascar</th><td>3,100</td><td>3,900</td><td>100,000</td></tr>
+          <tr data-country="AUS" data-note="Cobalt occurs in nickel laterites and nickel–copper sulfides. USGS also reports 680,000 t under JORC or equivalent standards."><th scope="row">Australia</th><td>4,780</td><td>3,700</td><td>1,700,000</td></tr>
+          <tr data-country="PHL" data-note="Cobalt is recovered from nickel laterites in operations such as Coral Bay and Taganito."><th scope="row">Philippines</th><td>3,100</td><td>3,700</td><td>260,000</td></tr>
+          <tr data-country="CAN" data-note="Cobalt is associated with magmatic nickel–copper sulfide deposits."><th scope="row">Canada</th><td>3,350</td><td>3,500</td><td>220,000</td></tr>
+          <tr data-country="PNG" data-note="The Ramu operation produces nickel and cobalt in a mixed hydroxide intermediate."><th scope="row">Papua New Guinea</th><td>2,630</td><td>2,800</td><td>84,000</td></tr>
+          <tr data-country="CHN" data-note="China led refined cobalt production in 2025. The figures here track domestic mine output."><th scope="row">China</th><td>2,000</td><td>2,000</td><td>160,000</td></tr>
+          <tr data-country="CUB" data-note="Cobalt occurs in nickel laterites, including deposits in the Moa district."><th scope="row">Cuba</th><td>3,450</td><td>2,000</td><td>500,000</td></tr>
+          <tr data-country="TUR" data-note="The Gördes operation in Manisa recovers nickel and cobalt from laterite ore."><th scope="row">Türkiye</th><td>2,200</td><td>1,900</td><td>91,000</td></tr>
+          <tr data-country="USA" data-note="U.S. cobalt resources are concentrated in Minnesota, while nickel mining in Michigan contributes to mine production."><th scope="row">United States</th><td>200</td><td>300</td><td>70,000</td></tr>
+          <tr><th scope="row">Other countries</th><td>7,780</td><td>9,100</td><td>780,000</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">World total (rounded)</th><td>302,000</td><td>310,000</td><td>12,000,000</td></tr></tfoot>
+        </table>
+      </div>
+    </details>
+    <p class="cobalt-mines-source">Markers represent countries with individual USGS figures. The table includes the aggregate for other countries. Figures are metric tons of contained cobalt.</p>
+    <p class="cobalt-mines-source">Data · <a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf">USGS · Mineral Commodity Summaries 2026</a>　Basemap · <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a></p>
+  </div>
+</section>
+  </main>
+  <footer class="cobalt-reference-footer">
+    <div class="cobalt-reference-width"><span>© 2026 Cobalt Metal</span><a href="/#contact">Contact</a></div>
+  </footer>
+</body>
+</html>

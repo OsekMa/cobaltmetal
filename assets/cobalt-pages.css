@@ -294,3 +294,37 @@
     scroll-margin-top: 14px;
   }
 }
+
+.cobalt-guide-index {
+  margin-bottom: 20px;
+  padding: 14px 20px;
+  border: 1px solid #dbe5f0;
+  border-radius: 12px;
+  background: #eef5ff;
+}
+
+.cobalt-guide-index p {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.cobalt-guide-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cobalt-guide-index a {
+  color: #17488b;
+}
+
+.cobalt-guide .cobalt-detail-copy h2 {
+  scroll-margin-top: 112px;
+}
+
+.cobalt-guide .cobalt-detail-copy p + p {
+  margin-top: 10px;
+}

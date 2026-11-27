@@ -5,9 +5,11 @@ This repository is a pure static export of [cobaltmetal.cn](https://cobaltmetal.
 Preview it from the repository root with:
 
 ```sh
-python3 -m http.server 8000
+npx wrangler dev --port 8000
 ```
 
-Then open `http://localhost:8000/`. The old WordPress `/?p=` query mappings are stored in `wordpress-query-redirects.txt`. Workers and Pages `_redirects` rules cannot express these query matches: they collapse to duplicate rules for the path `/`, which Workers rejects. Known `?p=` IDs are mapped in the file, while unknown IDs can 404.
+Then open `http://localhost:8000/`. Cloudflare Workers serves standalone HTML files at extensionless, slashless URLs such as `/zh/about-cobalt`. Rules in `_redirects` forward the former directory URLs.
+
+The old WordPress `/?p=` mappings are preserved in `wordpress-query-redirects.txt`. Cloudflare static redirect rules do not support query matching, so the mapping file is kept out of the public asset bundle.
 
 MariaDB and WordPress backups are stored off-repository on the ops box.
