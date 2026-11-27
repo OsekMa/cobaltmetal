@@ -29,6 +29,7 @@
   const heading = explorer.querySelector('h3');
   const note = explorer.querySelector('.cobalt-mines-note');
   const supplierLink = explorer.querySelector('.cobalt-mines-supplier-link');
+  const supplierDirectory = supplierLink.getAttribute('href').split('#')[0];
   const detail = Object.fromEntries(Array.from(
     explorer.querySelectorAll('[data-detail]'),
     element => [element.dataset.detail, element],
@@ -85,7 +86,7 @@
     detail.trend.textContent = percent.format((current - previous) / previous);
     note.textContent = country.note;
     note.hidden = !country.note;
-    supplierLink.href = '#cobalt-suppliers-' + country.id.toLowerCase();
+    supplierLink.href = supplierDirectory + '#cobalt-suppliers-' + country.id.toLowerCase();
     for (const candidate of countries) {
       candidate.marker.setAttribute('aria-pressed', String(candidate === country));
     }
@@ -118,14 +119,16 @@
     const cosLat = Math.cos(lat);
     const { bitmap, pixels, vectors } = sphere;
 
-    // Inverse orthographic projection samples the land mask only on the visible hemisphere.
+    // Inverse orthographic projection samples the satellite texture on the visible hemisphere.
     for (let i = 0, v = 0; i < pixels.length; i++, v += 4) {
       const x = vectors[v];
       const y = vectors[v + 1];
       const z = vectors[v + 2];
       const light = vectors[v + 3];
-      let land = 0;
-      let grid = 0;
+      const rim = Math.pow(1 - z, 5);
+      let red = 12;
+      let green = 34;
+      let blue = 67;
       if (texture) {
         const sampleLon = Math.atan2(x, z * cosLat - y * sinLat) + lon;
         const sampleLat = Math.asin(Math.max(-1, Math.min(1, y * cosLat + z * sinLat)));
@@ -133,23 +136,23 @@
         const w = 0.5 - sampleLat / Math.PI;
         const tx = Math.floor(u * texture.width);
         const ty = Math.min(texture.height - 1, Math.floor(w * texture.height));
-        land = texture.data[(ty * texture.width + tx) * 4] / 255;
-        const meridian = Math.abs(u * 12 - Math.round(u * 12)) * Math.cos(sampleLat);
-        const parallel = Math.abs(w * 12 - Math.round(w * 12));
-        grid = 6 * Math.max(0, 1 - Math.min(meridian, parallel) / 0.012);
+        const sample = (ty * texture.width + tx) * 4;
+        red = texture.data[sample];
+        green = texture.data[sample + 1];
+        blue = texture.data[sample + 2];
       }
 
       const offset = pixels[i];
-      bitmap.data[offset] = (14 + 38 * land) * light + grid;
-      bitmap.data[offset + 1] = (39 + 76 * land) * light + grid;
-      bitmap.data[offset + 2] = (79 + 82 * land) * light + grid;
+      bitmap.data[offset] = red * light + rim * 44;
+      bitmap.data[offset + 1] = green * light + rim * 108;
+      bitmap.data[offset + 2] = blue * light + rim * 172 + 8;
     }
 
     context.putImageData(bitmap, 0, 0);
     context.beginPath();
     context.arc(center, center, radius, 0, tau);
     context.lineWidth = 1.25;
-    context.strokeStyle = '#608dbd';
+    context.strokeStyle = '#83b9ec';
     context.stroke();
 
     for (const country of countries) {
@@ -179,7 +182,7 @@
         if (distance > 1) continue;
         const z = Math.sqrt(1 - distance);
         const offset = (row * size + col) * 4;
-        const light = 0.66 + 0.32 * z - 0.13 * x + 0.17 * y;
+        const light = 0.62 + 0.49 * z - 0.14 * x + 0.22 * y;
         bitmap.data[offset + 3] = 255;
         pixels.push(offset);
         vectors.push(x, y, z, light);
@@ -221,7 +224,7 @@
       showMapError();
     }
   }, { once: true });
-  image.src = new URL('cobalt-globe-land.png', scriptUrl);
+  image.src = new URL('cobalt-blue-marble.webp', scriptUrl);
 
   for (const mode of modes) {
     mode.addEventListener('click', () => setMetric(Number(mode.dataset.column)));

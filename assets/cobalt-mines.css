@@ -355,10 +355,22 @@
   color: #475569;
 }
 
-.cobalt-applications .cobalt-home-tile-body p + p {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid #e2e8f0;
+.cobalt-app-card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cobalt-app-card-link:hover h3 {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cobalt-app-card-link:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: -3px;
 }
 
 .cobalt-home-sources {
