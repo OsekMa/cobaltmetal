@@ -1,0 +1,11 @@
+# Preserve these WordPress query redirects in git; Workers treats them as duplicate paths.
+_redirects
+
+# Keep repository and Wrangler metadata out of the public asset bundle.
+.assetsignore
+.git
+.gitignore
+.wrangler
+README.md
+node_modules
+wrangler.jsonc
